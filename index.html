@@ -1,26 +1,417 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml"
-    href="https://res.cloudinary.com/mzraxq6o/image/upload/v1784060449/Logo_KJ_azul_bwzs4s.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Language" content="es">
-  <meta name="language" content="Spanish">
-  <meta name="google" content="notranslate">
-  <meta name="description" content="Portafolio profesional de Kevin Garcia - Ingeniero de Sistemas. Proyectos, experiencia y contacto.">
-  <!-- Preconnect to Cloudinary for faster asset loading -->
-  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-  <link rel="dns-prefetch" href="https://res.cloudinary.com">
-  <!-- Preload main background video to avoid flash on initial load -->
-  <link rel="preload" as="video" href="https://res.cloudinary.com/mzraxq6o/video/upload/w_1280,q_auto/v1784057263/199621-910995780_fe1daa.mp4" type="video/mp4">
-  <title>Kevin Garcia | Portafolio</title>
+  <title>Kevin José García Carvajal — Backend &amp; IA Aplicada</title>
+  <meta name="description" content="Portafolio de Kevin José García Carvajal. Ingeniero de Sistemas especializado en desarrollo Backend, integración de APIs e Inteligencia Artificial aplicada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+  <a class="skip-link" href="#proyectos">Saltar al contenido</a>
 
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-name">Kevin García</span>
+        <span class="brand-domain">kjgc.dev</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#secuencia">Secuencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#habilidades">Stack</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="availability">
+          <span class="availability-dot" aria-hidden="true"></span>
+          Pereira, CO
+        </span>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         Scroll-Driven Image / Canvas Sequence (Runway de 420vh)
+         =================================================================== -->
+    <section class="sequence-runway" id="secuencia" aria-label="Presentación interactiva controlada por scroll">
+      <div class="sequence-sticky">
+        <canvas id="sequence-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
+        <div class="sequence-vignette" aria-hidden="true"></div>
+
+        <div class="container sequence-overlay">
+          <div class="sequence-beats">
+            <!-- Beat 1 -->
+            <div class="beat is-active" data-beat="0">
+              <p class="beat-kicker">Ingeniero de Sistemas, Pereira</p>
+              <h1>Kevin José García Carvajal</h1>
+              <p class="beat-copy">
+                Desarrollo Backend, integración de APIs e Inteligencia Artificial aplicada. Construyo software eficiente, pipelines generativos en la nube y automatizaciones con impacto medible.
+              </p>
+              <div class="beat-actions">
+                <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                <a href="#contacto" class="btn btn-ghost">Contactar</a>
+              </div>
+            </div>
+
+            <!-- Beat 2 -->
+            <div class="beat" data-beat="1">
+              <p class="beat-kicker">IA Generativa y Visión Computacional</p>
+              <h2>De señales cerebrales fMRI a imágenes reconstruidas.</h2>
+              <p class="beat-copy">
+                Arquitectura de dos etapas en Python y PyTorch para decodificar resonancia magnética funcional, procesar tensores latentes de alta dimensionalidad y reconstruir escenas y rostros con modelos de difusión.
+              </p>
+            </div>
+
+            <!-- Beat 3 -->
+            <div class="beat" data-beat="2">
+              <p class="beat-kicker">Infraestructura Serverless GPU y APIs</p>
+              <h2>Pipelines de IA desplegados para escalar sin desperdicio.</h2>
+              <p class="beat-copy">
+                Orquestación con Docker, RunPod Serverless (CUDA), FastAPI y Node.js. Endpoints asíncronos diseñados para minimizar latencia de inferencia y controlar costos de cómputo en producción.
+              </p>
+            </div>
+
+            <!-- Beat 4 -->
+            <div class="beat" data-beat="3">
+              <p class="beat-kicker">Automatización e Ingeniería Aplicada</p>
+              <h2>De 45 minutos a 3 minutos por expediente legal.</h2>
+              <p class="beat-copy">
+                En Solutio S.A.S reduje un 93% el tiempo operativo mediante plantillas dinámicas, normalización de bases de datos históricas, indexación en la nube y respaldos híbridos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicador mínimo de progreso en el borde inferior -->
+        <div class="sequence-progress" aria-hidden="true">
+          <div class="sequence-progress-fill" id="hud-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Proyectos de Ingeniería Destacados
+         =================================================================== -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Proyectos de ingeniería destacados</h2>
+          <p>Sistemas reales construidos con Python, PyTorch, Docker, APIs backend e infraestructura GPU.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card project-wide" data-open-project="fmri">
+            <div class="project-visual visual-fmri" aria-hidden="true">
+              <div class="viz-pipeline">
+                <div class="viz-node">
+                  <span class="viz-label">fMRI Voxels</span>
+                  <div class="viz-waves">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="viz-connector"></div>
+                <div class="viz-node accent">
+                  <span class="viz-label">Latent Tensor</span>
+                  <div class="viz-matrix">
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+                <div class="viz-connector"></div>
+                <div class="viz-node">
+                  <span class="viz-label">Difusión 2-Etapas</span>
+                  <div class="viz-output-box"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Investigación e IA Generativa</span>
+                <span>2026</span>
+              </div>
+              <h3>Reconstrucción de Escenas y Rostros desde fMRI con IA Generativa</h3>
+              <p>
+                Arquitectura de dos etapas para decodificar señales de resonancia magnética funcional (fMRI) y reconstruir estímulos visuales complejos, acompañada de pipelines en Python para tensores latentes y métricas de similitud semántica y estructural.
+              </p>
+              <div class="project-footer">
+                <ul class="tag-list">
+                  <li>Python</li>
+                  <li>PyTorch</li>
+                  <li>Modelos de Difusión</li>
+                  <li>Tensores latentes</li>
+                </ul>
+                <button type="button" class="text-action" data-open-project="fmri">Ver arquitectura</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-open-project="cloud-ai">
+            <div class="project-visual visual-cloud" aria-hidden="true">
+              <div class="viz-cluster">
+                <div class="viz-row">
+                  <span class="viz-chip">FastAPI / Node.js</span>
+                  <span class="viz-chip">Queue Async</span>
+                </div>
+                <div class="viz-gpu-bar">
+                  <span>RunPod Serverless GPU (CUDA)</span>
+                  <strong>Docker</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Cloud &amp; MLOps</span>
+                <span>2026</span>
+              </div>
+              <h3>Orquestación y Despliegue de Pipelines de IA en la Nube</h3>
+              <p>
+                Automatización de flujos generativos basados en difusión sobre entornos serverless con aceleración GPU (CUDA) y consumo asíncrono de tareas para reducir latencia y costos de cómputo.
+              </p>
+              <div class="project-footer">
+                <ul class="tag-list">
+                  <li>Docker</li>
+                  <li>RunPod Serverless</li>
+                  <li>CUDA</li>
+                  <li>REST APIs</li>
+                </ul>
+                <button type="button" class="text-action" data-open-project="cloud-ai">Ver detalles</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-open-project="solutio">
+            <div class="project-visual visual-solutio" aria-hidden="true">
+              <div class="viz-metric-block">
+                <div class="viz-metric-pair">
+                  <span class="viz-before">45 min</span>
+                  <span class="viz-after">3 min</span>
+                </div>
+                <p class="viz-metric-note">93% de ahorro operativo por documento</p>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Automatización y Datos</span>
+                <span>2026</span>
+              </div>
+              <h3>Automatización Documental y Gestión en la Nube</h3>
+              <p>
+                Solución desplegada en Solutio S.A.S: generación automatizada de tutelas y contratos, normalización de base de datos histórica de clientes, indexación documental en la nube y respaldos híbridos.
+              </p>
+              <div class="project-footer">
+                <ul class="tag-list">
+                  <li>Python</li>
+                  <li>SQL</li>
+                  <li>Indexación Cloud</li>
+                  <li>Backups híbridos</li>
+                </ul>
+                <button type="button" class="text-action" data-open-project="solutio">Ver impacto</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Experiencia y Formación
+         =================================================================== -->
+    <section class="section section-surface" id="experiencia">
+      <div class="container exp-grid">
+        <div class="exp-column">
+          <div class="section-head compact">
+            <h2>Experiencia laboral</h2>
+          </div>
+
+          <article class="exp-item">
+            <div class="exp-header">
+              <div>
+                <h3>Solutio S.A.S</h3>
+                <p class="exp-role">Practicante de Ingeniería y TI</p>
+              </div>
+              <span class="exp-date">Mayo 2026 – Junio 2026</span>
+            </div>
+            <p class="exp-location">Pereira, Colombia</p>
+
+            <ul class="exp-list">
+              <li>
+                <strong>Automatización documental:</strong> diseñé e implementé plantillas dinámicas y scripts para expedientes legales (tutelas y contratos), reduciendo el procesamiento de 45 a 3 minutos por documento (93% de ahorro operativo).
+              </li>
+              <li>
+                <strong>Gestión y normalización de datos:</strong> depuración, unificación y estructuración de la base de datos histórica de clientes, eliminando duplicidades y asegurando integridad referencial.
+              </li>
+              <li>
+                <strong>Digitalización e indexación:</strong> despliegue de gestión documental centralizada en la nube con indexación de contenido para búsquedas y recuperación inmediata.
+              </li>
+              <li>
+                <strong>Seguridad operativa:</strong> protocolos de copias de seguridad híbridas (nube y almacenamiento físico programado) para proteger información legal sensible.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="exp-column">
+          <div class="section-head compact">
+            <h2>Formación y certificaciones</h2>
+          </div>
+
+          <div class="edu-block">
+            <div class="exp-header">
+              <div>
+                <h3>Universidad Libre Seccional Pereira</h3>
+                <p class="exp-role">Ingeniero de Sistemas (Grado: Diciembre 2026)</p>
+              </div>
+              <span class="exp-date">2022 – 2026</span>
+            </div>
+          </div>
+
+          <div class="cert-groups">
+            <div class="cert-group">
+              <h4>Inteligencia Artificial y Datos</h4>
+              <p>Fundamentos de IA (IBM SkillsBuild), Introduction to Modern AI, Crear valor con IA, automatización y bots, Introducción a la Ciencia de Datos, Data Analytics Essentials.</p>
+            </div>
+            <div class="cert-group">
+              <h4>Ciberseguridad</h4>
+              <p>Analista Junior en Ciberseguridad, Gestión de Amenazas Cibernéticas, Seguridad de Terminales, Defensa de la Red.</p>
+            </div>
+            <div class="cert-group">
+              <h4>Redes e Infraestructura</h4>
+              <p>Técnico en Redes, Conceptos Básicos de Redes, Soporte y Seguridad de Red, Direccionamiento de Red y Solución de Problemas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Habilidades Técnicas (Stack)
+         =================================================================== -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-head">
+          <h2>Habilidades técnicas</h2>
+          <p>Herramientas y fundamentos con los que diseño, despliego y mantengo software backend e IA.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h3>Lenguajes</h3>
+            <p>Python, JavaScript, TypeScript, SQL</p>
+          </div>
+          <div class="stack-group">
+            <h3>Backend y APIs</h3>
+            <p>RESTful APIs, Node.js, FastAPI, Flask, Arquitectura de microservicios, Integración de LLMs</p>
+          </div>
+          <div class="stack-group">
+            <h3>Bases de Datos</h3>
+            <p>PostgreSQL, MySQL, MongoDB, Optimización de consultas</p>
+          </div>
+          <div class="stack-group">
+            <h3>Cloud y DevOps</h3>
+            <p>Git, GitHub, Docker, Linux, Serverless GPU (RunPod), Vercel</p>
+          </div>
+          <div class="stack-group">
+            <h3>Redes y Seguridad</h3>
+            <p>Redes TCP/IP, Fundamentos de ciberseguridad, Copias de seguridad y continuidad</p>
+          </div>
+          <div class="stack-group">
+            <h3>Idiomas</h3>
+            <p>Español (Nativo), Inglés (Intermedio, lectura y documentación técnica)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Contacto
+         =================================================================== -->
+    <section class="contact-band" id="contacto">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <h2>¿Construimos algo juntos?</h2>
+          <p>
+            Disponible para oportunidades en desarrollo Backend, integración de APIs, automatización e Inteligencia Artificial aplicada.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <div class="email-box">
+            <a href="mailto:kevincj2415@gmail.com" class="email-link">kevincj2415@gmail.com</a>
+            <button type="button" class="copy-btn" id="copy-email-btn" data-email="kevincj2415@gmail.com">
+              Copiar correo
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/kevincj2415" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/kjgc" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://kjgc.dev" target="_blank" rel="noopener noreferrer">kjgc.dev</a>
+            <a href="tel:+573113838879">+57 311 383 8879</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Kevin José García Carvajal. Pereira, Risaralda, Colombia.</p>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle técnico -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <p class="modal-meta" id="modal-meta"></p>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar ventana">
+          Cerrar
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-grid">
+          <div>
+            <h4>Enfoque técnico</h4>
+            <p id="modal-challenge"></p>
+          </div>
+          <div>
+            <h4>Impacto y resultados</h4>
+            <p id="modal-outcome"></p>
+          </div>
+        </div>
+        <ul class="tag-list" id="modal-tags"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
 </html>
