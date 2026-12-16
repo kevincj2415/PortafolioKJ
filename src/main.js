@@ -1,3 +1,5 @@
+import "./styles.css";
+
 /* ==========================================================================
    Motor de secuencia controlada por scroll (Scroll-Driven Image / Canvas Sequence)
    Soporta dos modos:
