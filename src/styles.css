@@ -1,18 +1,18 @@
 /* ==========================================================================
    Kevin José García Carvajal — Portafolio (Scroll-Driven Sequence)
-   Paleta: Deep Obsidian (#07090F) + Slate Surface (#0E131F) + Optical Sapphire (#3B82F6)
+   Paleta: Deep Obsidian (#08090D) + Gunmetal (#10121A) + Ruby Crimson (#DC143C)
    ========================================================================== */
 :root {
-  --bg: #07090f;
-  --surface: #0e131f;
-  --surface-elevated: #141c2e;
-  --border: #1e293d;
-  --border-strong: #31415f;
-  --ink: #f1f5fb;
-  --ink-muted: #93a1b8;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --signal: #38bdf8;
+  --bg: #08090d;
+  --surface: #10121a;
+  --surface-elevated: #171a25;
+  --border: #232735;
+  --border-strong: #3a3f54;
+  --ink: #f4f5f8;
+  --ink-muted: #98a0b3;
+  --accent: #dc143c;
+  --accent-hover: #be123c;
+  --signal: #ff4d6d;
   --positive: #22c55e;
 
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
@@ -106,9 +106,9 @@ button {
   left: 0;
   right: 0;
   z-index: 60;
-  background: rgba(7, 9, 15, 0.72);
+  background: rgba(8, 9, 13, 0.76);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(30, 41, 61, 0.75);
+  border-bottom: 1px solid rgba(35, 39, 53, 0.8);
 }
 
 .header-inner {
@@ -320,22 +320,25 @@ button {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, #e11d48, #9f1239);
+  border-color: rgba(255, 77, 109, 0.35);
   color: #ffffff;
+  box-shadow: 0 8px 24px -8px rgba(220, 20, 60, 0.55);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: linear-gradient(135deg, #f43f5e, #be123c);
+  border-color: rgba(255, 77, 109, 0.6);
 }
 
 .btn-ghost {
-  background: rgba(14, 19, 31, 0.72);
+  background: rgba(16, 18, 26, 0.76);
   border-color: var(--border-strong);
   color: var(--ink);
 }
 
 .btn-ghost:hover {
-  border-color: var(--ink);
+  border-color: var(--signal);
 }
 
 /* Indicador mínimo de progreso en el borde inferior */
@@ -345,7 +348,7 @@ button {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: rgba(147, 161, 184, 0.12);
+  background: rgba(152, 160, 179, 0.12);
   z-index: 3;
   pointer-events: none;
 }
@@ -353,7 +356,7 @@ button {
 .sequence-progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, rgba(59, 130, 246, 0.75), rgba(56, 189, 248, 0.85));
+  background: linear-gradient(90deg, #9f1239, #e11d48, #ff4d6d);
 }
 
 /* ==========================================================================
@@ -433,15 +436,15 @@ button {
 }
 
 .visual-fmri {
-  background: radial-gradient(circle at 30% 30%, #152544 0%, #0b1120 100%);
+  background: radial-gradient(circle at 30% 30%, #2c111b 0%, #0d0e14 100%);
 }
 
 .visual-cloud {
-  background: radial-gradient(circle at 70% 30%, #12263a 0%, #0a101b 100%);
+  background: radial-gradient(circle at 70% 30%, #24131c 0%, #0d0f15 100%);
 }
 
 .visual-solutio {
-  background: radial-gradient(circle at 40% 40%, #102925 0%, #0a1018 100%);
+  background: radial-gradient(circle at 40% 40%, #1c161e 0%, #0c0e14 100%);
 }
 
 /* Diagramas técnicos en CSS */
@@ -454,8 +457,8 @@ button {
 }
 
 .viz-node {
-  background: rgba(14, 19, 31, 0.85);
-  border: 1px solid #283856;
+  background: rgba(16, 18, 26, 0.88);
+  border: 1px solid #352936;
   border-radius: 12px;
   padding: 14px;
   width: 118px;
@@ -503,23 +506,23 @@ button {
   display: block;
   aspect-ratio: 1;
   border-radius: 3px;
-  background: rgba(59, 130, 246, 0.35);
+  background: rgba(220, 20, 60, 0.35);
 }
 
 .viz-matrix i:nth-child(odd) {
-  background: rgba(56, 189, 248, 0.75);
+  background: rgba(255, 77, 109, 0.78);
 }
 
 .viz-output-box {
   height: 44px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  background: linear-gradient(135deg, #9f1239, #ff4d6d);
 }
 
 .viz-connector {
   width: 18px;
   height: 2px;
-  background: #334669;
+  background: #4b2d39;
   flex-shrink: 0;
 }
 
@@ -543,8 +546,8 @@ button {
   font-size: 0.76rem;
   padding: 10px;
   border-radius: 10px;
-  background: rgba(14, 19, 31, 0.85);
-  border: 1px solid #263651;
+  background: rgba(16, 18, 26, 0.88);
+  border: 1px solid #352a36;
   color: var(--ink);
 }
 
@@ -554,7 +557,7 @@ button {
   align-items: center;
   padding: 14px 16px;
   border-radius: 10px;
-  background: rgba(59, 130, 246, 0.14);
+  background: rgba(220, 20, 60, 0.14);
   border: 1px solid var(--accent);
   font-family: var(--font-mono);
   font-size: 0.78rem;

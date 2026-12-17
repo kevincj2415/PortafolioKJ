@@ -1,4 +1,5 @@
 import "./styles.css";
+import { KJ_LOGO_POINTS } from "./kjLogoPoints.js";
 
 /* ==========================================================================
    Motor de secuencia controlada por scroll (Scroll-Driven Image / Canvas Sequence)
@@ -60,7 +61,7 @@ const ctx = canvas ? canvas.getContext("2d") : null;
 const hudProgressFill = document.getElementById("hud-progress-fill");
 const beats = Array.from(document.querySelectorAll(".beat"));
 
-const PARTICLE_COUNT = 260;
+const PARTICLE_COUNT = KJ_LOGO_POINTS.length;
 const particles = [];
 
 function mulberry32(seed) {
@@ -75,44 +76,66 @@ function mulberry32(seed) {
 const rand = mulberry32(202604);
 
 for (let i = 0; i < PARTICLE_COUNT; i++) {
-  const side = i % 2 === 0 ? -1 : 1;
-  const u = rand() * Math.PI * 2;
-  const v = Math.acos(2 * rand() - 1);
-  const r = 0.72 + rand() * 0.28;
+  const [lx, ly, lr, lg, lb] = KJ_LOGO_POINTS[i];
+
+  // Forma 0 (Inicio): Logo KJ exacto con profundidad sutil y sus colores originales
   const p0 = {
-    x: side * 0.34 + Math.sin(v) * Math.cos(u) * 0.62 * r,
-    y: Math.cos(v) * 0.72 * r,
-    z: Math.sin(v) * Math.sin(u) * 0.85 * r
+    x: lx * 0.96,
+    y: ly * 0.96,
+    z: (rand() - 0.5) * 0.08
   };
 
-  const gx = (i % 7) - 3;
-  const gy = (Math.floor(i / 7) % 6) - 2.5;
-  const gz = (Math.floor(i / 42) % 6) - 2.5;
-  const p1 = { x: gx * 0.34, y: gy * 0.34, z: gz * 0.34 };
+  // Forma 1: Cubo de tensores latentes (grid 3D)
+  const gx = (i % 10) - 4.5;
+  const gy = (Math.floor(i / 10) % 9) - 4;
+  const gz = (Math.floor(i / 90) % 9) - 4;
+  const p1 = { x: gx * 0.24, y: gy * 0.24, z: gz * 0.24 };
 
+  // Forma 2: Capas de nodos GPU Serverless
   const layer = (i % 3) - 1;
   const angle = (Math.floor(i / 3) / (PARTICLE_COUNT / 3)) * Math.PI * 2;
-  const ringR = 0.45 + ((i * 17) % 10) * 0.095;
+  const ringR = 0.42 + ((i * 17) % 12) * 0.082;
   const p2 = {
     x: Math.cos(angle) * ringR,
-    y: layer * 0.56,
+    y: layer * 0.54,
     z: Math.sin(angle) * ringR
   };
 
+  // Forma 3: Anillo de precisión / núcleo de impacto
   const theta = (i / PARTICLE_COUNT) * Math.PI * 2;
-  const tubeR = i % 4 === 0 ? 1.15 : 0.72;
+  const tubeR = i % 4 === 0 ? 1.12 : 0.72;
   const p3 = {
     x: Math.cos(theta) * tubeR,
     y: Math.sin(theta * 3) * 0.16,
     z: Math.sin(theta) * tubeR
   };
 
+  // Vector de explosión radial + vórtice 3D para un desarme espectacular del logo KJ
+  const distFromCenter = Math.hypot(lx, ly) || 0.05;
+  const dirX = lx / distFromCenter;
+  const dirY = ly / distFromCenter;
+  const burstForce = 0.65 + rand() * 1.45;
+  const swirlSign = i % 2 === 0 ? 1 : -1;
+  const burst = {
+    vx: dirX * burstForce + (rand() - 0.5) * 0.55,
+    vy: dirY * burstForce + (rand() - 0.5) * 0.55,
+    vz: (rand() - 0.35) * 2.2,
+    swirl: swirlSign * (0.9 + rand() * 1.8),
+    delay: (1 - Math.min(1, distFromCenter)) * 0.11 // Los bordes se desprenden primero
+  };
+
+  // Realce sutil para que el rojo metálico y el gunmetal brillen nítidos sobre fondo oscuro
+  const boost = lr > lg + 20 ? 1.18 : 1.24;
   particles.push({
     p0,
     p1,
     p2,
     p3,
-    size: 1.5 + rand() * 2.2,
+    burst,
+    r: Math.min(255, Math.round(lr * boost)),
+    g: Math.min(255, Math.round(lg * boost)),
+    b: Math.min(255, Math.round(lb * boost)),
+    size: 1.9 + rand() * 1.15,
     hueShift: rand()
   });
 }
@@ -155,55 +178,104 @@ function drawProceduralFrame(progress) {
 
   ctx.clearRect(0, 0, w, h);
 
-  const centerX = w > 900 ? w * 0.67 : w * 0.5;
-  const centerY = h * 0.48;
-  const glowRadius = Math.min(w, h) * 0.52;
+  const centerX = w > 900 ? w * 0.69 : w * 0.5;
+  const centerY = h * 0.49;
+  const glowRadius = Math.min(w, h) * 0.54;
 
-  const grad = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, glowRadius);
-  grad.addColorStop(0, progress < 0.5 ? "rgba(59, 130, 246, 0.22)" : "rgba(56, 189, 248, 0.20)");
-  grad.addColorStop(0.55, "rgba(15, 23, 42, 0.14)");
-  grad.addColorStop(1, "rgba(7, 9, 15, 0)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-
-  const t1 = smoothstep(0.18, 0.42, progress);
+  const t1 = smoothstep(0.08, 0.42, progress);
   const t2 = smoothstep(0.48, 0.72, progress);
   const t3 = smoothstep(0.76, 0.96, progress);
 
-  const rotY = progress * Math.PI * 2.4 + 0.35;
-  const rotX = 0.28 + Math.sin(progress * Math.PI * 2) * 0.24;
+  // Onda de choque de desarme (pico dramático entre 6% y 34% del scroll)
+  const burstPhase = smoothstep(0.03, 0.36, progress);
+  const globalBurst = Math.sin(burstPhase * Math.PI);
+
+  // Halo ambiental rubí carmesí que se intensifica durante el desarme
+  const grad = ctx.createRadialGradient(centerX, centerY, 8, centerX, centerY, glowRadius * (1 + globalBurst * 0.25));
+  const glowR = Math.round(lerp(225, 190, t2));
+  const glowG = Math.round(lerp(22, 32, t2));
+  const glowB = Math.round(lerp(56, 72, t2));
+  const glowIntensity = 0.24 + globalBurst * 0.22;
+  grad.addColorStop(0, `rgba(${glowR}, ${glowG}, ${glowB}, ${glowIntensity.toFixed(3)})`);
+  grad.addColorStop(0.5, `rgba(${glowR}, ${glowG}, ${glowB}, ${(glowIntensity * 0.32).toFixed(3)})`);
+  grad.addColorStop(1, "rgba(8, 9, 13, 0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  const scale = Math.min(w, h) * (w > 900 ? 0.30 : 0.24);
+
+  // Anillo de onda expansiva rubí justo al fracturarse el logo KJ
+  if (globalBurst > 0.04) {
+    ctx.save();
+    const ringRadius = scale * (0.35 + burstPhase * 1.55);
+    ctx.strokeStyle = `rgba(255, 77, 109, ${(globalBurst * 0.42).toFixed(3)})`;
+    ctx.lineWidth = 1.5 + globalBurst * 1.6;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, ringRadius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = `rgba(220, 20, 60, ${(globalBurst * 0.22).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, ringRadius * 0.72, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Rotación 3D que acelera al desarmarse y se estabiliza en las siguientes estructuras
+  const rotY = t1 * (progress * Math.PI * 2.4) + globalBurst * 0.65;
+  const rotX = t1 * (0.28 + Math.sin(progress * Math.PI * 2) * 0.22) + globalBurst * 0.18;
   const cosY = Math.cos(rotY);
   const sinY = Math.sin(rotY);
   const cosX = Math.cos(rotX);
   const sinX = Math.sin(rotX);
 
-  const scale = Math.min(w, h) * (w > 900 ? 0.31 : 0.25);
-
-  ctx.save();
-  ctx.strokeStyle = "rgba(147, 161, 184, 0.12)";
-  ctx.lineWidth = 1;
-  for (let r = 1; r <= 3; r++) {
-    ctx.beginPath();
-    ctx.ellipse(
-      centerX,
-      centerY,
-      scale * (0.65 + r * 0.24),
-      scale * (0.28 + r * 0.12),
-      progress * 0.8 + r * 0.3,
-      0,
-      Math.PI * 2
-    );
-    ctx.stroke();
+  // Anillos orbitales en rubí/gunmetal al entrar a las fases de arquitectura
+  if (t1 > 0.15) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(255, 77, 109, ${(0.14 * t1).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    for (let r = 1; r <= 3; r++) {
+      ctx.beginPath();
+      ctx.ellipse(
+        centerX,
+        centerY,
+        scale * (0.65 + r * 0.24),
+        scale * (0.28 + r * 0.12),
+        progress * 0.8 + r * 0.3,
+        0,
+        Math.PI * 2
+      );
+      ctx.stroke();
+    }
+    ctx.restore();
   }
-  ctx.restore();
 
   const projected = new Array(PARTICLE_COUNT);
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     const pt = particles[i];
 
-    let x = lerp(pt.p0.x, pt.p1.x, t1);
-    let y = lerp(pt.p0.y, pt.p1.y, t1);
-    let z = lerp(pt.p0.z, pt.p1.z, t1);
+    // Desarme escalonado: los bordes exteriores del logo KJ se desprenden primero
+    const localT1 = smoothstep(0.05 + pt.burst.delay, 0.36 + pt.burst.delay, progress);
+    const localBurst = Math.sin(localT1 * Math.PI);
+
+    let x = lerp(pt.p0.x, pt.p1.x, localT1);
+    let y = lerp(pt.p0.y, pt.p1.y, localT1);
+    let z = lerp(pt.p0.z, pt.p1.z, localT1);
+
+    // Impulso explosivo radial + giro de vórtice 3D durante la ruptura
+    if (localBurst > 0.001) {
+      const swirlAngle = localBurst * pt.burst.swirl;
+      const cs = Math.cos(swirlAngle);
+      const sn = Math.sin(swirlAngle);
+      const bx = pt.burst.vx * localBurst * 1.15;
+      const by = pt.burst.vy * localBurst * 1.15;
+      const rx = bx * cs - by * sn;
+      const ry = bx * sn + by * cs;
+      x += rx;
+      y += ry;
+      z += pt.burst.vz * localBurst;
+    }
 
     x = lerp(x, pt.p2.x, t2);
     y = lerp(y, pt.p2.y, t2);
@@ -218,31 +290,52 @@ function drawProceduralFrame(progress) {
     const y2 = y * cosX - z1 * sinX;
     const z2 = y * sinX + z1 * cosX;
 
-    const perspective = 3.2 / (3.2 - z2);
+    const perspective = 3.2 / Math.max(0.75, 3.2 - z2);
+    const sx = centerX + x1 * scale * perspective;
+    const sy = centerY + y2 * scale * perspective;
+
+    // Estela de velocidad durante el desarme explosivo
+    const trailLen = localBurst * 26 * perspective;
+    const vxDir = sx - centerX;
+    const vyDir = sy - centerY;
+    const vNorm = Math.hypot(vxDir, vyDir) || 1;
+
     projected[i] = {
-      sx: centerX + x1 * scale * perspective,
-      sy: centerY + y2 * scale * perspective,
+      sx,
+      sy,
+      tx: sx - (vxDir / vNorm) * trailLen,
+      ty: sy - (vyDir / vNorm) * trailLen,
+      burst: localBurst,
       depth: z2,
-      alpha: Math.max(0.18, Math.min(1, (z2 + 1.4) / 2.4)),
-      size: pt.size * perspective,
+      alpha: lerp(0.96, Math.max(0.24, Math.min(1, (z2 + 1.4) / 2.4)), localT1),
+      size: (lerp(pt.size * 1.1, pt.size * 0.88, localT1) + localBurst * 0.9) * perspective,
+      r: pt.r,
+      g: pt.g,
+      b: pt.b,
       hueShift: pt.hueShift
     };
   }
 
-  ctx.lineWidth = 0.8;
-  for (let i = 0; i < PARTICLE_COUNT; i += 2) {
+  // Conexiones cercanas (efecto circuito al inicio y malla rubí/plata después)
+  ctx.lineWidth = t1 < 0.3 ? 0.7 : 0.65;
+  const step = t1 < 0.3 ? 3 : 4;
+  const maxDistSq = t1 < 0.3 ? 280 : 1900;
+  for (let i = 0; i < PARTICLE_COUNT; i += step) {
     const a = projected[i];
-    for (let j = i + 1; j < Math.min(i + 10, PARTICLE_COUNT); j++) {
+    for (let j = i + 1; j < Math.min(i + 12, PARTICLE_COUNT); j++) {
       const b = projected[j];
       const dx = a.sx - b.sx;
       const dy = a.sy - b.sy;
       const distSq = dx * dx + dy * dy;
-      if (distSq < 4200) {
-        const lineAlpha = (1 - distSq / 4200) * 0.24 * a.alpha;
-        ctx.strokeStyle =
-          t3 > 0.5
-            ? `rgba(74, 222, 128, ${lineAlpha.toFixed(3)})`
-            : `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`;
+      if (distSq < maxDistSq) {
+        const lineAlpha = (1 - distSq / maxDistSq) * (t1 < 0.3 ? 0.38 : 0.2) * a.alpha;
+        if (t1 < 0.35) {
+          ctx.strokeStyle = `rgba(${a.r}, ${a.g}, ${a.b}, ${lineAlpha.toFixed(3)})`;
+        } else if (t3 > 0.5) {
+          ctx.strokeStyle = `rgba(255, 77, 109, ${lineAlpha.toFixed(3)})`;
+        } else {
+          ctx.strokeStyle = `rgba(225, 29, 72, ${lineAlpha.toFixed(3)})`;
+        }
         ctx.beginPath();
         ctx.moveTo(a.sx, a.sy);
         ctx.lineTo(b.sx, b.sy);
@@ -251,19 +344,37 @@ function drawProceduralFrame(progress) {
     }
   }
 
+  // Dibujar estelas y partículas ordenadas por profundidad
   projected.sort((a, b) => a.depth - b.depth);
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     const p = projected[i];
-    let color;
-    if (t3 > 0.65 && p.hueShift > 0.65) {
-      color = `rgba(74, 222, 128, ${p.alpha.toFixed(3)})`;
-    } else if (p.hueShift > 0.45) {
-      color = `rgba(56, 189, 248, ${p.alpha.toFixed(3)})`;
-    } else {
-      color = `rgba(96, 165, 250, ${p.alpha.toFixed(3)})`;
+
+    // Paleta armónica rubí + plata gunmetal en las etapas siguientes
+    let targetR = p.hueShift > 0.35 ? 244 : 203;
+    let targetG = p.hueShift > 0.35 ? 63 : 213;
+    let targetB = p.hueShift > 0.35 ? 94 : 225;
+    if (t3 > 0.55 && p.hueShift > 0.72) {
+      targetR = 74;
+      targetG = 222;
+      targetB = 128;
     }
 
-    ctx.fillStyle = color;
+    // Destello incandescente en el pico de la explosión
+    const spark = p.burst * 0.45;
+    const r = Math.min(255, Math.round(lerp(p.r, targetR, t1) + spark * 90));
+    const g = Math.min(255, Math.round(lerp(p.g, targetG, t1) + spark * 60));
+    const b = Math.min(255, Math.round(lerp(p.b, targetB, t1) + spark * 70));
+
+    if (p.burst > 0.14) {
+      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(p.burst * 0.55).toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.8, p.size * 0.6);
+      ctx.beginPath();
+      ctx.moveTo(p.tx, p.ty);
+      ctx.lineTo(p.sx, p.sy);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${p.alpha.toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(p.sx, p.sy, p.size, 0, Math.PI * 2);
     ctx.fill();
